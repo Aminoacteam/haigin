@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>海境市 Haimgim · 山拥水绕之邦 | 官方观光志</title>
+  <meta name="description" content="阿米诺斯联邦共和国伊巴什省首府海境市（Haimgim，古称霍伊肯）官方文旅志：紫色盆地、静湖（GinjUh）、圣索菲亚大教堂、霍伊肯黄石台、海境理工大学与成都广场。本站为虚构城市艺术创作。">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('haigim-atmosphere');
+        var atm = (saved === 'day' || saved === 'dusk' || saved === 'night') ? saved : 'day';
+        document.documentElement.dataset.atmosphere = atm;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = atm === 'day' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.atmosphere = 'day';
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 仅保留铁道时刻板等宽数字，中英文主视觉与手账全部采用本地 assets/fonts/ 手写与钢笔字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/dialogs.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">跳至主要内容</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- 桌面端罗盘指针准星 -->
+  <div class="compass-cursor" id="compass-cursor" aria-hidden="true">
+    <div class="compass-ring">
+      <svg class="compass-needle" id="compass-needle" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="12,2 15,12 12,10 9,12"/>
+        <polygon points="12,22 14,13 12,14.5 10,13" opacity="0.45"/>
+      </svg>
+      <span class="compass-word" id="compass-word">探</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       1. PARALLAX RELOADING / PRELOADER（首次进入、重播与章节转场）
+       ====================================================================== -->
+  <div class="preloader" id="preloader" aria-live="polite" aria-label="海境市观光志载入转场">
+    <div class="preloader-curtain preloader-curtain--3" aria-hidden="true"></div>
+    <div class="preloader-curtain preloader-curtain--2" aria-hidden="true"></div>
+    <div class="preloader-curtain preloader-curtain--1" aria-hidden="true"></div>
+    <button type="button" class="skip-preloader" id="skip-preloader" data-i18n="preloader.skip">SKIP / 跳过</button>
+    <div class="preloader-stage" id="preloader-stage">
+      <svg class="preloader-emblem" viewBox="0 0 120 120" role="img" aria-label="海境市徽章描边">
+        <circle cx="60" cy="60" r="50" data-draw="1"/>
+        <circle cx="60" cy="60" r="42" stroke-dasharray="3 4" data-draw="1"/>
+        <path d="M22 68 L38 42 L52 57 L62 34 L76 58 L86 45 L98 68" data-draw="1"/>
+        <path d="M24 75 Q42 69 60 75 T96 75" data-draw="1"/>
+        <path d="M32 84 Q46 79 60 84 T88 84" data-draw="1"/>
+        <path d="M51 30 Q57 22 64 27 Q70 21 76 26 Q69 27 64 31 Q59 27 51 30 Z" data-draw="1"/>
+      </svg>
+      <p class="preloader-title" data-i18n="preloader.title">海境观光志</p>
+      <p class="preloader-sub" data-i18n="preloader.sub">Haimgim · The Purple Basin</p>
+      <div class="preloader-meter" aria-hidden="true">
+        <span class="preloader-count" id="preloader-count">00</span>
+        <span class="preloader-unit">%</span>
+      </div>
+      <div class="preloader-bar" aria-hidden="true">
+        <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
+      </div>
+      <p class="preloader-caption" id="preloader-caption" data-i18n="preloader.c1">正在展卷……</p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. 极简悬浮导航栏（Travel Transylvania 风格 + 四语切换 + 集章护照入口）
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand" data-chapter-link="#hero" data-cursor="归">
+        <span class="brand-name" data-i18n="nav.brand">海境</span>
+        <span class="brand-latin" data-i18n="nav.brandLatin">Haimgim</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <ul>
+          <li><a href="#overview" class="nav-link" data-chapter-link="#overview" data-cursor="阅" data-i18n="nav.overview">城志</a></li>
+          <li><a href="#districts" class="nav-link" data-chapter-link="#districts" data-cursor="探" data-i18n="nav.districts">盆地图</a></li>
+          <li><a href="#routes" class="nav-link" data-chapter-link="#routes" data-cursor="行" data-i18n="nav.routes">漫游线</a></li>
+          <li><a href="#culture" class="nav-link" data-chapter-link="#culture" data-cursor="赏" data-i18n="nav.culture">风物签</a></li>
+          <li><a href="#info" class="nav-link" data-chapter-link="#info" data-cursor="询" data-i18n="nav.info">行前录</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="atm-dropdown lang-dropdown" id="lang-dropdown">
+          <button type="button" class="atm-trigger" id="lang-trigger" aria-expanded="false" aria-haspopup="true" aria-label="切换语言 / Switch Language" data-cursor="语">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:15px;height:15px;flex-shrink:0;" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/>
+            </svg>
+            <span id="lang-cur-label">ZH / 中</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="atm-menu lang-menu" role="menu" aria-label="选择网站语言 / Select Language">
+            <button type="button" class="atm-option lang-option" role="menuitem" data-lang="zh" aria-pressed="true"><span>中文</span><span class="atm-code">ZH</span></button>
+            <button type="button" class="atm-option lang-option" role="menuitem" data-lang="en" aria-pressed="false"><span>English</span><span class="atm-code">EN</span></button>
+            <button type="button" class="atm-option lang-option" role="menuitem" data-lang="am" aria-pressed="false"><span>阿米诺斯语 · Aminoac</span><span class="atm-code">AM</span></button>
+            <button type="button" class="atm-option lang-option" role="menuitem" data-lang="sl" aria-pressed="false"><span>撒罗耶语 · Saloye</span><span class="atm-code">SL</span></button>
+          </div>
+        </div>
+
+        <div class="atm-dropdown" id="atm-dropdown">
+          <button type="button" class="atm-trigger" id="atm-trigger" aria-expanded="false" aria-haspopup="true" aria-label="切换氛围时段" data-cursor="时">
+            <span id="atm-cur-label">DAY / 昼</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="atm-menu" role="menu" aria-label="选择海境氛围时段">
+            <button type="button" class="atm-option" role="menuitem" data-atm="day" aria-pressed="true"><span data-i18n="nav.atmDay">昼 · 瀞岚清翠</span><span class="atm-code">DAY</span></button>
+            <button type="button" class="atm-option" role="menuitem" data-atm="dusk" aria-pressed="false"><span data-i18n="nav.atmDusk">暮 · 紫盆落霞</span><span class="atm-code">DUSK</span></button>
+            <button type="button" class="atm-option" role="menuitem" data-atm="night" aria-pressed="false"><span data-i18n="nav.atmNight">夜 · 静湖灯火</span><span class="atm-code">NIGHT</span></button>
+          </div>
+        </div>
+
+        <button type="button" class="hdr-tool" id="open-search-btn" aria-label="站内搜索与档案情报（快捷键 Ctrl+K）" data-cursor="寻">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="hdr-tool" id="sound-toggle-btn" aria-pressed="false" aria-label="开启海境丝路背景音乐（默认静音）" data-cursor="听">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" id="sound-icon">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke-linejoin="round"/>
+            <path d="m22 9-6 6M16 9l6 6" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="hdr-tool" id="replay-preloader-btn" aria-label="重播开屏视差动画" data-cursor="幕">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="hdr-tool passport-btn" id="open-passport-btn" aria-label="打开海境集章护照" data-cursor="戳">
+          <span data-i18n="nav.passport">集章</span>
+          <span id="passport-counter">0/9</span>
+        </button>
+
+        <button type="button" class="hdr-tool menu-toggle" id="open-menu-btn" aria-label="打开移动端导航菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         3. 全屏写实视差 HERO
+         ==================================================================== -->
+    <section class="hero" id="hero" aria-label="海境市首屏视差画卷">
+      <div class="hero-visual" id="hero-visual">
+        <div class="hero-layer hero-layer--photo" data-depth="0.24" data-pointer="11" aria-hidden="true">
+          <img class="hero-photo hero-photo--day" src="assets/images/hero-day.jpg" alt="" fetchpriority="high" decoding="async">
+          <img class="hero-photo hero-photo--dusk" src="assets/images/hero-dusk.jpg" alt="" decoding="async">
+          <img class="hero-photo hero-photo--night" src="assets/images/hero-night.jpg" alt="" decoding="async">
+        </div>
+        <div class="hero-layer hero-layer--scrim" data-depth="0.12" aria-hidden="true"></div>
+        <div class="hero-layer hero-layer--mist" data-depth="-0.12" data-pointer="-10" aria-hidden="true">
+          <div class="mist-band mist-band--1"></div>
+          <div class="mist-band mist-band--2"></div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="container hero-layout">
+          <div>
+            <p class="hero-coords">
+              <span>39°14'N 78°42'E</span>
+              <span>/</span>
+              <span data-i18n="hero.coordsBasin">YIBASH BASIN · 伊巴什省首府</span>
+              <span>/</span>
+              <span>NO. 2026-HG</span>
+            </p>
+            <h1 class="hero-title" id="hero-title" data-hero-split data-i18n-html="hero.title">山拥水绕<br>静湖听岚</h1>
+            <p class="hero-latin-sub" data-i18n="hero.latinSub">Haimgim — Ancient Hoikim &amp; Lake GinjUh</p>
+            <p class="hero-desc" data-i18n="hero.desc">四面伊巴什山脉合拢成紫色盆地。乘东机场快线入城，从清晨木构茶肆与掠水白鹭，走到圣索菲亚金顶、霍伊肯黄石台与花椒香气翻腾的海境夜市。</p>
+            <div class="hero-cta-row">
+              <a href="#routes" class="btn btn-seal" data-chapter-link="#routes" data-cursor="行" data-i18n="hero.ctaPrimary">开启 48 小时漫游 →</a>
+              <a href="#districts" class="btn btn-hero" data-cursor="探" data-i18n="hero.ctaSecondary">翻开盆地集章图</a>
+            </div>
+          </div>
+
+          <div class="hero-side-poetry" aria-hidden="true">
+            <span class="hanko-seal hanko-seal--solid" data-i18n-html="hero.seal">海境<br>之印</span>
+            <p class="hero-vertical" data-i18n="hero.vertical">紫盆烟雨 · 白鹭归湖 · 岁岁风毛菊</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="live-strip" aria-label="海境市虚拟实时气象与观光快讯">
+        <div class="live-strip-inner">
+          <div class="live-metrics">
+            <span><i class="live-dot" aria-hidden="true"></i><strong id="live-time">10:24</strong> <span id="live-atm-label">晴岚·昼</span></span>
+            <span id="live-temp">18°C</span>
+            <span id="live-lake">GINJUH 312.4M · 2级东南风</span>
+            <span id="live-rain">降水 15%</span>
+          </div>
+          <div class="live-ticker-area">
+            <span class="ticker-tag" data-i18n="hero.tickerTag">[电报]</span>
+            <div class="ticker-viewport">
+              <div class="ticker-track" id="ticker-track">
+                <span id="ticker-span-1">静湖夜航渡轮周末加开至 22:30，成都广场码头直达湖神庙 · 霍伊肯古城黄石台保护区冬春顺光视野极佳 · 海境东机场快线夜间加密至 15 分/班 ·&nbsp;&nbsp;&nbsp;</span>
+                <span id="ticker-span-2" aria-hidden="true">静湖夜航渡轮周末加开至 22:30，成都广场码头直达湖神庙 · 霍伊肯古城黄石台保护区冬春顺光视野极佳 · 海境东机场快线夜间加密至 15 分/班 ·&nbsp;&nbsp;&nbsp;</span>
+              </div>
+            </div>
+            <button type="button" class="ticker-toggle" id="ticker-toggle-btn">暂停</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. 城市概览（下滑逐字显现宣言 + 杂志跨页 + 机械发车牌 + 打孔车票）
+         ==================================================================== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="manifesto-wrap">
+          <p class="mono-kicker" data-fade data-i18n="overview.kicker">01 / CITY CHRONICLE · TIMELESS BASIN</p>
+          <p class="manifesto-quote" data-scrub-text data-i18n="overview.manifesto">四周伊巴什山脉温柔合拢，在盆底沉积出肥沃的紫色土；一泓静湖（GinjUh）映照千年撒罗耶遗韵、圣索菲亚鎏金穹顶与晨雾中低掠的白鹭。</p>
+        </div>
+
+        <div class="overview-text-top editorial-copy">
+          <h2 class="section-title" data-split data-i18n-html="overview.title">紫色盆地里的 <em>Eurasian</em> 水岸之都</h2>
+          <div class="editorial-copy-cols">
+            <p data-scrub-text data-i18n-html="overview.p1">
+              <strong>海境市</strong>（标阿语 <em>Haimgim</em>，意为「山拥水绕之邦」，古称<strong>霍伊肯 Hoikim</strong>）坐落于阿米诺斯联邦共和国伊巴什省腹地。连绵山脉挡去寒潮，紫红色砂岩风化出高产紫色土，也养出城中慢条斯理的茶肆与夜市烟火。
+            </p>
+            <p data-scrub-text data-i18n-html="overview.p2">
+              从《术伊演义》载术伊陪都、百国乱战时期撒罗耶国君阿格里希建都的黄石高台，到俄统时期的洋葱穹顶、1923 年创立的海境理工大学，再到以姊妹城市命名的<strong>成都广场</strong>——两千年文明在静湖两岸自然叠印。
+            </p>
+          </div>
+
+          <div class="fact-ledger" data-fade>
+            <div class="fact-cell">
+              <span class="fact-key" data-i18n="overview.facts.0.k">POPULATION · 2023</span>
+              <span class="fact-val" data-i18n="overview.facts.0.v">572.9 万人</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-key" data-i18n="overview.facts.1.k">BASIN AREA</span>
+              <span class="fact-val" data-i18n="overview.facts.1.v">8,966.34 km²</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-key" data-i18n="overview.facts.2.k">FLORA / FAUNA</span>
+              <span class="fact-val" data-i18n="overview.facts.2.v">风毛菊 · 白鹭</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-key" data-i18n="overview.facts.3.k">SISTER CITIES</span>
+              <span class="fact-val" data-i18n="overview.facts.3.v">成都 · 杭州 · 南宁</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 文字正下方：占满全屏的静湖晨岚大画幅写真 -->
+      <figure class="fullbleed-photo ip-box" data-reveal-img style="margin-bottom:0;">
+        <img class="photo-media" src="assets/images/overview-lake.jpg" alt="海境市静湖清晨湖畔木构茶肆、两只白鹭与薄雾中的圣索菲亚大教堂" loading="lazy" decoding="async">
+        <figcaption class="fullbleed-caption-bar">
+          <span class="fullbleed-caption-title" data-i18n="overview.plateTitle">静湖晨岚 · 老城木构茶肆望金顶</span>
+          <span class="fullbleed-caption-meta" data-i18n="overview.plateMeta">FIG. 01 — LAKE GINJUH · MAYOR N. GHANA</span>
+        </figcaption>
+      </figure>
+
+      <div class="container">
+
+        <!-- 市政公报 + 复古铁道机械发车牌 -->
+        <div class="gazette-grid">
+          <div class="gazette-block" data-fade>
+            <div class="gazette-head">
+              <h3 data-i18n="overview.gazetteTitle">海境观光公报</h3>
+              <span>HG.GOV.AM / DISPATCH</span>
+            </div>
+            <ul class="notice-rows">
+              <li class="notice-row">
+                <span class="notice-code" data-i18n-html="overview.notices.0.code">DEC.18<br>节庆</span>
+                <div>
+                  <h4 data-i18n="overview.notices.0.title">静湖烟雨白鹭灯会与夜航专列</h4>
+                  <p data-i18n="overview.notices.0.body">10 月至翌年 3 月雨季限定，每周五至周日 19:00–22:30 湖面亮起百盏手工灯笼，渡轮 F2 加开成都广场至湖神庙直航。</p>
+                </div>
+              </li>
+              <li class="notice-row">
+                <span class="notice-code" data-i18n-html="overview.notices.1.code">DEC.12<br>修缮</span>
+                <div>
+                  <h4 data-i18n="overview.notices.1.title">圣索菲亚大教堂北钟楼外立面维护</h4>
+                  <p data-i18n="overview.notices.1.body">2027 年 1 月 5 日—2 月 20 日北塔暂停登顶；主祈祷厅、南穹顶回廊与壁画陈列均照常免预约开放。</p>
+                </div>
+              </li>
+              <li class="notice-row">
+                <span class="notice-code" data-i18n-html="overview.notices.2.code">DEC.03<br>快线</span>
+                <div>
+                  <h4 data-i18n="overview.notices.2.title">海境东机场快线 AE 夜间加密班次</h4>
+                  <p data-i18n="overview.notices.2.body">20:00–23:30 缩短至 15 分钟一班，直抵海境理工大学（28min）与成都广场中心站（36min）。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="departure-board" data-fade aria-label="海境市门户交通发车时刻板">
+            <div class="board-top">
+              <span data-i18n="overview.boardTitle">DEPARTURES · 实时发车牌</span>
+              <span>LOCAL +990</span>
+            </div>
+            <ul class="dep-list">
+              <li class="dep-row">
+                <span class="flap-code">AE</span>
+                <div class="dep-dest">
+                  <strong data-i18n="overview.departures.0.name">海境东机场快线</strong>
+                  <small data-i18n="overview.departures.0.route">EAST AIRPORT → CHENGDU SQ · 28 MIN</small>
+                </div>
+                <span class="dep-status dep-status--ok" data-i18n-html="overview.departures.0.status">04 MIN<br>正点</span>
+              </li>
+              <li class="dep-row">
+                <span class="flap-code">T1</span>
+                <div class="dep-dest">
+                  <strong data-i18n="overview.departures.1.name">环湖有轨电车</strong>
+                  <small data-i18n="overview.departures.1.route">GINJUH LOOP → TUH → LINQIU</small>
+                </div>
+                <span class="dep-status dep-status--ok" data-i18n-html="overview.departures.1.status">06 MIN<br>畅通</span>
+              </li>
+              <li class="dep-row">
+                <span class="flap-code">F2</span>
+                <div class="dep-dest">
+                  <strong data-i18n="overview.departures.2.name">静湖观光渡轮</strong>
+                  <small data-i18n="overview.departures.2.route">SHRINE PIER ↔ MUSEUM PIER</small>
+                </div>
+                <span class="dep-status dep-status--warn" data-i18n-html="overview.departures.2.status">12 MIN<br>薄雾慢航</span>
+              </li>
+              <li class="dep-row">
+                <span class="flap-code">H1</span>
+                <div class="dep-dest">
+                  <strong data-i18n="overview.departures.3.name">霍伊肯遗址专线</strong>
+                  <small data-i18n="overview.departures.3.route">OLD TOWN → JONSTEIGH RUINS</small>
+                </div>
+                <span class="dep-status dep-status--info" data-i18n-html="overview.departures.3.status">18 MIN<br>17:30末班</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 实体撕票风：海境城市通票 -->
+        <div class="boarding-pass" data-fade>
+          <div class="pass-main">
+            <p class="pass-serial">BOARDING PASS · NO. HG-2026-048 · ALL-ZONE TRANSIT</p>
+            <h3 data-i18n="overview.passTitle">Haimgim Pass 海境漫游通票</h3>
+            <p data-i18n="overview.passDesc">24h / 48h / 72h 三档可选。一票畅乘机场快线 AE、环湖电车 T1、静湖渡轮 F2，并免预约进入总督府博物馆、嶙秋园、霍伊肯遗址与 TUH 校史馆。</p>
+          </div>
+          <div class="pass-stub">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;display:flex;justify-content:space-between;">
+              <span>CLASS A</span>
+              <span style="color:var(--accent-warm);">FROM AM¥180</span>
+            </div>
+            <div class="barcode-bars" aria-hidden="true"></div>
+            <button type="button" class="btn btn-seal" id="open-pass-btn" data-cursor="票" style="width:100%;" data-i18n="overview.passBtn">选票与验票打孔</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. 分区漫游：制图感盆地地形图 + 胶片接触印相画廊（支持盖纪念戳！）
+         ==================================================================== -->
+    <section class="section section-elev" id="districts">
+      <div class="container">
+        <div class="section-head-rule">
+          <div>
+            <p class="mono-kicker" data-fade data-i18n="districts.kicker">02 / TOPOGRAPHIC ATLAS &amp; STAMP COLLECTION</p>
+            <h2 class="section-title" data-split data-i18n-html="districts.title">紫色盆地导览图与<br><em>9 处</em>纪念戳采集地</h2>
+          </div>
+          <p class="section-lead" data-fade data-i18n="districts.lead">点击地图坐标或下方底片画廊，阅读地标手记并盖下专属朱砂纪念戳；集满 3 枚即可在右上角「集章护照」解锁隐藏通牒。</p>
+        </div>
+
+        <div class="map-shell">
+          <aside class="field-dossier" aria-live="polite">
+            <div class="dossier-top">
+              <div>
+                <span class="fact-key" id="prev-district">OLD TOWN · 老城区</span>
+                <h3 class="dossier-title" id="prev-title">静湖与湖神庙</h3>
+                <p class="dossier-alias" id="prev-alias">GinjUh · 水脉源头</p>
+                <p style="font-size:1.05rem;color:var(--ink-muted);margin:0.55rem 0 0;" id="prev-desc"></p>
+              </div>
+              <span class="hanko-seal" id="prev-hanko">静湖<br>水印</span>
+            </div>
+            <dl class="dossier-meta">
+              <div><dt>HOURS</dt><dd id="prev-hours">06:30–21:00</dd></div>
+              <div><dt>TRANSIT</dt><dd id="prev-transit">东机场快线 36 分钟</dd></div>
+              <div><dt>DURATION</dt><dd id="prev-stay">2–3 小时</dd></div>
+            </dl>
+            <div style="display:flex;flex-direction:column;gap:0.6rem;">
+              <button type="button" class="btn btn-seal" id="prev-stamp-btn" data-cursor="戳" data-i18n="districts.stampBtn">盖一枚纪念戳</button>
+              <button type="button" class="btn" id="prev-detail-btn" data-cursor="阅" data-i18n="districts.detailBtn">档案详情</button>
+            </div>
+          </aside>
+
+          <!-- 文字下方：全屏宽紫色盆地写实地形交互图 -->
+          <div class="map-frame" data-reveal-img>
+            <div class="map-ruler">
+              <span>N 39°18' — YIBASH BASIN RELIEF</span>
+              <span>SCALE 1 : 85,000 · CLICK ANY NODE</span>
+              <span>E 78°42'</span>
+            </div>
+            <svg class="basin-map-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" id="basin-map" role="img" aria-label="海境市紫色盆地与静湖写实地形交互导览图">
+              <defs>
+                <radialGradient id="mapVignette" cx="50%" cy="50%" r="65%">
+                  <stop offset="68%" stop-color="rgba(11,20,18,0)"/>
+                  <stop offset="100%" stop-color="rgba(11,20,18,0.34)"/>
+                </radialGradient>
+              </defs>
+              <image href="assets/images/map-basin-bg.jpg" x="0" y="0" width="800" height="500" preserveAspectRatio="xMidYMid slice"/>
+              <rect width="800" height="500" fill="url(#mapVignette)"/>
+              <ellipse cx="400" cy="252" rx="335" ry="198" fill="none" stroke="rgba(250,248,242,0.35)" stroke-width="1" stroke-dasharray="5 6"/>
+              <text x="44" y="38" font-family="monospace" font-size="11" fill="#FAF8F2" style="text-shadow:0 1px 6px rgba(0,0,0,0.75);">YIBASH NORTH · 丝路遗址带</text>
+              <text x="580" y="476" font-family="monospace" font-size="11" fill="#FAF8F2" style="text-shadow:0 1px 6px rgba(0,0,0,0.75);">BASIN RIM · 四合院民居</text>
+              <text x="612" y="128" font-family="monospace" font-size="11" fill="#FAF8F2" style="text-shadow:0 1px 6px rgba(0,0,0,0.75);">AIRPORT EXPRESS AE →</text>
+              <text x="394" y="254" text-anchor="middle" font-family="serif" font-size="19" fill="#FAF8F2" font-weight="600" letter-spacing="4" style="text-shadow:0 2px 10px rgba(10,30,36,0.78);">静湖</text>
+              <text x="394" y="272" text-anchor="middle" font-family="serif" font-style="italic" font-size="12" fill="rgba(250,248,242,0.9)" letter-spacing="1.5" style="text-shadow:0 1px 6px rgba(10,30,36,0.78);">Lake GinjUh</text>
+              <path d="M226 226 C252 134 500 124 554 214 C592 278 518 370 390 374 C264 378 202 300 226 226 Z" fill="none" stroke="#D5AF72" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.92"/>
+              <path d="M554 214 L782 152" fill="none" stroke="#7BC4B6" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+              <g id="map-nodes-layer"></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="按城市分区筛选地标">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="districts.filters.all">全部 09</button>
+          <button type="button" class="filter-btn" data-filter="oldtown" aria-pressed="false" data-i18n="districts.filters.oldtown">老城区</button>
+          <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false" data-i18n="districts.filters.commercial">商业区</button>
+          <button type="button" class="filter-btn" data-filter="university" aria-pressed="false" data-i18n="districts.filters.university">大学城区</button>
+          <button type="button" class="filter-btn" data-filter="basin" aria-pressed="false" data-i18n="districts.filters.basin">住宅与盆地</button>
+          <button type="button" class="filter-btn" data-filter="heritage" aria-pressed="false" data-i18n="districts.filters.heritage">丝路古都</button>
+          <button type="button" class="filter-btn" data-filter="industry" aria-pressed="false" data-i18n="districts.filters.industry">工业文创</button>
+        </div>
+
+        <div class="contact-grid" id="landmarks-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. 主题路线（白泥清岚浅底对比章 + 导航自动反色 + 粘性分屏叙事）
+         ==================================================================== -->
+    <section class="section section-mineral" id="routes">
+      <div class="container">
+        <div class="section-head-rule">
+          <div>
+            <p class="mono-kicker" data-fade data-i18n="routes.kicker">03 / FIELD ITINERARIES · STICKY CHRONICLE</p>
+            <h2 class="section-title" data-split data-i18n-html="routes.title">沿湖岸线缓缓铺开的<br><em>48 Hours</em> 漫游手账</h2>
+          </div>
+          <p class="section-lead" data-scrub-text data-i18n="routes.lead">两条官方深度路线随页面下滑依次切换左侧大画幅影像与海拔坐标；走到心仪站点，顺手为护照盖上一枚红戳。</p>
+        </div>
+
+        <div class="route-tabs" role="tablist" aria-label="选择漫游路线">
+          <button type="button" class="route-tab" role="tab" aria-selected="true" data-route="classic48h" data-i18n="routes.tab48h">一 · 48小时海境经典漫游（6站）</button>
+          <button type="button" class="route-tab" role="tab" aria-selected="false" data-route="hoikim1d" data-i18n="routes.tab1d">二 · 霍伊肯古都与学术秘境 1日深行（4站）</button>
+        </div>
+
+        <div class="route-split">
+          <div class="route-sticky">
+            <div class="route-stage-frame" id="route-stage-frame">
+              <div class="route-stage-art" id="route-stage-art"></div>
+              <div class="route-stage-overlay">
+                <p class="route-stage-index" id="stage-index">STOP 01 / 06</p>
+                <h3 class="route-stage-title" id="stage-title">静湖晨岚与湖神庙</h3>
+                <div class="route-telemetry">
+                  <span id="stage-time">DAY 1 · 08:30</span>
+                  <span id="stage-elev">ELEV. 314M</span>
+                  <span id="stage-transit">距成都广场 12MIN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="route-stops" id="route-stops-container"></div>
+        </div>
+      </div>
+
+      <!-- 路线章末尾全屏过场大照：霍伊肯古城黄石台丝路遗址 -->
+      <figure class="fullbleed-photo ip-box" data-reveal-img style="margin-bottom:0;">
+        <img class="photo-media" src="assets/images/lm-hoikim.jpg" alt="霍伊肯古城黄石台丝路遗址保护区全屏风光" loading="lazy" decoding="async">
+        <figcaption class="fullbleed-caption-bar">
+          <span class="fullbleed-caption-title" data-i18n="routes.hoikimTitle">霍伊肯古城 · 千年黄石台</span>
+          <span class="fullbleed-caption-meta">SILK ROAD HERITAGE · JONSTEIGH PLATFORM · BC 100 – AD 800</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ====================================================================
+         7. 四季风物 + 湖神庙漫游抽签筒（好玩彩蛋交互）+ 美食胶片条
+         ==================================================================== -->
+    <section class="section section-elev" id="culture">
+      <div class="container">
+        <div class="section-head-rule">
+          <div>
+            <p class="mono-kicker" data-fade data-i18n="culture.kicker">04 / SEASONS, FORTUNE &amp; TABLE</p>
+            <h2 class="section-title" data-split data-i18n-html="culture.title">四季节律、湖神庙抽签与<br><em>紫盆风物</em></h2>
+          </div>
+          <p class="section-lead" data-fade data-i18n="culture.lead">海境 10 月至翌年 3 月多烟雨，4–9 月晴朗瓜果丰产。不确定今天先去哪儿？先在右侧湖神庙摇一支「今日漫游签」。</p>
+        </div>
+
+        <div class="culture-top-grid">
+          <div>
+            <div class="season-tabs" role="tablist" aria-label="四季节庆切换">
+              <button type="button" class="season-tab" role="tab" aria-selected="true" data-season="spring" data-i18n="culture.seasonTabs.spring">春 · 风毛菊</button>
+              <button type="button" class="season-tab" role="tab" aria-selected="false" data-season="summer" data-i18n="culture.seasonTabs.summer">夏 · 瓜果季</button>
+              <button type="button" class="season-tab" role="tab" aria-selected="false" data-season="autumn" data-i18n="culture.seasonTabs.autumn">秋 · 嶙秋枫</button>
+              <button type="button" class="season-tab" role="tab" aria-selected="false" data-season="winter" data-i18n="culture.seasonTabs.winter">冬 · 烟雨灯</button>
+            </div>
+            <div id="season-panel-container"></div>
+          </div>
+
+          <!-- 湖神庙 · 今日漫游抽签（御神签 Omikuji） -->
+          <aside class="omikuji-box" aria-live="polite">
+            <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:400;margin:0 0 0.25rem;" data-i18n="culture.omikujiHeading">湖神庙 · 今日漫游签</h3>
+            <p style="font-size:0.84rem;color:var(--ink-muted);margin:0;" data-i18n="culture.omikujiLead">摇一支古法纸签，替你挑出今日海境最对味的一处落脚点与一杯茶食。</p>
+
+            <div class="omikuji-slip" id="omikuji-slip">
+              <div class="omikuji-rank" id="omikuji-rank">大吉</div>
+              <div class="omikuji-body">
+                <h4 id="omikuji-title">静湖听鹭签</h4>
+                <p id="omikuji-poem">晨岚未散先临水，两只白鹭引归舟。宜清晨赴湖神庙南阶喝一碗滚烫银鱼粥。</p>
+                <div class="omikuji-meta" id="omikuji-meta">吉时 07:30 · 宜配：静湖银鱼砂锅</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-seal" id="draw-omikuji-btn" data-cursor="摇" style="flex:1;" data-i18n="culture.omikujiDraw">摇一支漫游签</button>
+              <button type="button" class="btn" id="goto-omikuji-btn" data-cursor="探" data-i18n="culture.omikujiGoto">前往此地 →</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="carousel-head">
+          <h3 data-i18n="culture.tableHeading">夜市烟火、风物与伴手礼</h3>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="向左滚动风物卡片">←</button>
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="向右滚动风物卡片">→</button>
+          </div>
+        </div>
+        <div class="carousel-track" id="specialty-carousel"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. 游客须知与实体三折页预览
+         ==================================================================== -->
+    <section class="section" id="info">
+      <div class="container">
+        <div class="section-head-rule">
+          <div>
+            <p class="mono-kicker" data-fade data-i18n="info.kicker">05 / TRAVELER'S NOTES &amp; FOLDOUT</p>
+            <h2 class="section-title" data-split data-i18n-html="info.title">行前手记与<em>电子三折页</em></h2>
+          </div>
+          <p class="section-lead" data-fade data-i18n="info.lead">从海境东机场落地后的实用叮嘱、静湖生态礼仪与隐藏设定档案入口。</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="guide-accordion">
+            <details class="guide-item" name="visitor-guide" open>
+              <summary data-i18n="info.faqs.0.q">01 · 抵达海境东机场与快线换乘</summary>
+              <div class="guide-content">
+                <p data-i18n-html="info.faqs.0.a">国际与联邦国内航班统一经由<strong>海境东机场</strong>入境。地下二层直乘机场快线 AE：28 分钟抵海境理工大学（TUH），36 分钟抵成都广场中心站。</p>
+              </div>
+            </details>
+            <details class="guide-item" name="visitor-guide">
+              <summary data-i18n="info.faqs.1.q">02 · 语言通行与姊妹城便利</summary>
+              <div class="guide-content">
+                <p data-i18n-html="info.faqs.1.a">市内通行<strong>阿米诺斯语</strong>与<strong>撒罗耶语</strong>，大学城与成都广场商圈普遍备有汉语/俄语路牌与双语菜单。市内长途区号 <code>+990</code>。</p>
+              </div>
+            </details>
+            <details class="guide-item" name="visitor-guide">
+              <summary data-i18n="info.faqs.2.q">03 · 静湖饮用水源与古迹礼仪</summary>
+              <div class="guide-content">
+                <p data-i18n-html="info.faqs.2.a">静湖（GinjUh）为城市中心饮用水源，严禁下水游泳或投喂白鹭；圣索菲亚大教堂与霍伊肯黄石台遗址请勿攀爬夯土墙体或开启闪光灯。</p>
+              </div>
+            </details>
+            <details class="guide-item" name="visitor-guide">
+              <summary data-i18n="info.faqs.3.q">04 · 10–3 月雨季与夏季防晒建议</summary>
+              <div class="guide-content">
+                <p data-i18n-html="info.faqs.3.a">伊巴什山脉挡风令冬季少有极端寒潮，但 <strong>10 月至翌年 3 月为烟雨集中期</strong>，请备轻便防风衣与长柄伞；4–9 月晴朗干燥，盛夏最高可达 35°C。</p>
+              </div>
+            </details>
+          </div>
+
+          <aside class="brochure-card">
+            <p class="mono-kicker" style="margin-bottom:0.45rem;">PRINT EDITION</p>
+            <h3 style="font-family:var(--font-display);font-size:1.55rem;font-weight:400;margin:0 0 0.4rem;" data-i18n="info.brochureTitle">《海境 48 小时漫游折页》</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;" data-i18n="info.brochureDesc">支持直接打印三折页，或将你已采集的纪念戳与路线导出为随身文本行记。</p>
+
+            <div class="brochure-mockup" aria-hidden="true">
+              <div class="brochure-fold">
+                <span>HAIMGIM</span>
+                <strong>山拥水绕<br>静湖听岚</strong>
+                <span>HG.GOV.AM</span>
+              </div>
+              <div class="brochure-fold">
+                <span>ATLAS</span>
+                <strong>老城 · 大学城<br>黄石台遗址</strong>
+                <span>AE / T1 / F2</span>
+              </div>
+              <div class="brochure-fold">
+                <span>NOTES</span>
+                <strong>雨季 10–3 月<br>区号 +990</strong>
+                <span>风毛菊 · 白鹭</span>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <button type="button" class="btn btn-seal" id="open-brochure-btn" data-cursor="阅" data-i18n="info.brochurePreviewBtn">预览三折页</button>
+              <button type="button" class="btn" id="export-itinerary-btn" data-cursor="存" data-i18n="info.brochureExportBtn">导出集章行记</button>
+            </div>
+
+            <div class="easter-hint" data-i18n-html="info.easterHint">
+              <strong>档案室彩蛋：</strong>按 <code>Ctrl+K</code> 打开站内检索，试试输入 <code>霍伊肯</code>、<code>黄石台</code>、<code>巴甫洛夫</code>、<code>成都</code>、<code>GinjUh</code> 或 <code>阿米诺斯</code>。
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-big" aria-hidden="true">Haimgim · 海境</p>
+      <div class="footer-grid">
+        <div>
+          <p style="font-family:var(--font-display);font-size:1.5rem;margin:0 0 0.5rem;" data-i18n="footer.brand">海境市观光局</p>
+          <p style="font-size:0.85rem;color:#93A8A1;max-width:36ch;margin:0 0 1.2rem;" data-i18n="footer.desc">阿米诺斯联邦共和国 · 伊巴什省首府官方观光志。山拥水绕，静湖常清。</p>
+          <button type="button" class="btn" id="footer-replay-btn" style="color:#EFF0E8;border-color:rgba(239,240,232,0.34);" data-i18n="footer.replayBtn">重播开屏视差幕布</button>
+        </div>
+        <div class="footer-col">
+          <h4>INDEX</h4>
+          <ul>
+            <li><a href="#overview" data-i18n="nav.mobileLinks.0">01 · 城志与发车时刻牌</a></li>
+            <li><a href="#districts" data-i18n="nav.mobileLinks.1">02 · 紫色盆地集章导览图</a></li>
+            <li><a href="#routes" data-i18n="nav.mobileLinks.2">03 · 48 小时漫游手账</a></li>
+            <li><a href="#culture" data-i18n="nav.mobileLinks.3">04 · 四季与湖神庙抽签</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>PORTAL</h4>
+          <ul>
+            <li>hg.gov.am</li>
+            <li>HOTLINE: +990-010-1923</li>
+            <li>HAIMGIM EAST AIRPORT (AE)</li>
+            <li data-i18n="overview.facts.3.v">成都 · 杭州 · 南宁</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ARCHIVES</h4>
+          <ul>
+            <li>Hoikim &amp; Jonsteigh</li>
+            <li>TUH 1923</li>
+            <li><a href="https://aminoacwiki.miraheze.org/wiki/%E6%B5%B7%E5%A2%83%E5%B8%82" target="_blank" rel="noopener noreferrer">Aminoac Wiki</a></li>
+            <li><a href="https://aminoac.fandom.com/zh/wiki/%E4%B8%BB%E9%A1%B5" target="_blank" rel="noopener noreferrer">Aminoac Fandom</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="fiction-tag" data-i18n="footer.fictionTag">本站内容为虚构城市艺术创作</span>
+        <span>HAIMGIM TOURISM CHRONICLE · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       原生 <dialog> 集合（遵循 Modern Web Guidance）
+       ====================================================================== -->
+  <dialog id="landmark-drawer" class="drawer" closedby="any" aria-labelledby="drawer-title">
+    <div class="dialog-head">
+      <h1 id="drawer-title">地标手记</h1>
+      <form method="dialog"><button type="submit" class="dialog-close" aria-label="关闭地标手记">×</button></form>
+    </div>
+    <div class="dialog-body" id="drawer-body"></div>
+  </dialog>
+
+  <dialog id="passport-modal" class="drawer" closedby="any" aria-labelledby="passport-title">
+    <div class="dialog-head">
+      <h1 id="passport-title" data-i18n="modals.passportTitle">海境集章护照 · PASSPORT</h1>
+      <form method="dialog"><button type="submit" class="dialog-close" aria-label="关闭集章护照">×</button></form>
+    </div>
+    <div class="dialog-body">
+      <div class="passport-book">
+        <div class="passport-book-head">
+          <span>HAIMGIM STAMP BOOK</span>
+          <span id="passport-progress-txt">0 / 9 COLLECTED</span>
+        </div>
+        <div class="passport-grid" id="passport-grid"></div>
+        <div class="honor-banner" id="honor-banner" hidden>
+          <strong>★ 已解锁「霍伊肯秘境荣誉通行印」！</strong> 你已集齐 3 枚以上海境地标纪念戳，凭此页可享老城茶肆风毛菊蜜茶添续礼遇。
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+        <button type="button" class="btn btn-seal" id="passport-export-btn" style="flex:1;" data-i18n="modals.passportExport">导出 .txt 集章行记</button>
+        <button type="button" class="btn" id="passport-clear-btn" data-i18n="modals.passportClear">清空印章</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="search-modal" closedby="any" aria-labelledby="search-title">
+    <div class="dialog-head">
+      <h1 id="search-title" data-i18n="modals.searchTitle">档案馆检索与隐藏情报</h1>
+      <form method="dialog"><button type="submit" class="dialog-close" aria-label="关闭搜索">×</button></form>
+    </div>
+    <div class="dialog-body">
+      <label for="site-search-input" class="visually-hidden">搜索地标、美食或输入设定关键词</label>
+      <input id="site-search-input" type="search" class="search-input" placeholder="输入地标、风物，或设定词（霍伊肯 / 黄石台 / 巴甫洛夫 / 成都 / GinjUh）" data-i18n-placeholder="modals.searchPlaceholder" autofocus>
+      <div class="search-hints" aria-label="热门档案词">
+        <button type="button" class="hint-chip" data-q="霍伊肯">霍伊肯 / Hoikim</button>
+        <button type="button" class="hint-chip" data-q="黄石台">黄石台 / Jonsteigh</button>
+        <button type="button" class="hint-chip" data-q="TUH">TUH 1923</button>
+        <button type="button" class="hint-chip" data-q="成都">成都 / Chengdu</button>
+        <button type="button" class="hint-chip" data-q="GinjUh">GinjUh</button>
+        <button type="button" class="hint-chip" data-q="Aminoac">Aminoac</button>
+      </div>
+      <div id="search-lore-slot"></div>
+      <ul class="search-result-list" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="pass-modal" closedby="any" aria-labelledby="pass-title">
+    <div class="dialog-head">
+      <h1 id="pass-title" data-i18n="modals.passTitle">Haimgim Pass · 选票与验票打孔</h1>
+      <form method="dialog"><button type="submit" class="dialog-close" aria-label="关闭通票窗口">×</button></form>
+    </div>
+    <div class="dialog-body">
+      <div class="pass-tiers" role="group" aria-label="选择通票时长">
+        <button type="button" class="pass-tier-btn" data-pass="24" aria-pressed="false"><strong>24H</strong><span>Express</span></button>
+        <button type="button" class="pass-tier-btn" data-pass="48" aria-pressed="true"><strong>48H</strong><span>Classic</span></button>
+        <button type="button" class="pass-tier-btn" data-pass="72" aria-pressed="false"><strong>72H</strong><span>Full Basin</span></button>
+      </div>
+      <div id="pass-detail-box"></div>
+    </div>
+  </dialog>
+
+  <dialog id="brochure-modal" closedby="any" aria-labelledby="brochure-title">
+    <div class="dialog-head">
+      <h1 id="brochure-title" data-i18n="modals.brochureTitle">《海境 48 小时漫游折页》预览</h1>
+      <form method="dialog"><button type="submit" class="dialog-close" aria-label="关闭折页预览">×</button></form>
+    </div>
+    <div class="dialog-body">
+      <div class="brochure-spread">
+        <div class="brochure-panel">
+          <h2 data-i18n="info.faqs.0.q">01 · 抵达海境东机场与快线换乘</h2>
+          <p data-i18n-html="info.faqs.0.a">国际与联邦国内航班统一经由<strong>海境东机场</strong>入境。地下二层直乘机场快线 AE：28 分钟抵海境理工大学（TUH），36 分钟抵成都广场中心站。</p>
+        </div>
+        <div class="brochure-panel">
+          <h2 data-i18n="info.faqs.2.q">03 · 静湖饮用水源与古迹礼仪</h2>
+          <p data-i18n-html="info.faqs.2.a">静湖（GinjUh）为城市中心饮用水源，严禁下水游泳或投喂白鹭；圣索菲亚大教堂与霍伊肯黄石台遗址请勿攀爬夯土墙体或开启闪光灯。</p>
+        </div>
+        <div class="brochure-panel">
+          <h2 data-i18n="info.faqs.3.q">04 · 10–3 月雨季与夏季防晒建议</h2>
+          <p data-i18n-html="info.faqs.3.a">伊巴什山脉挡风令冬季少有极端寒潮，但 <strong>10 月至翌年 3 月为烟雨集中期</strong>，请备轻便防风衣与长柄伞；4–9 月晴朗干燥，盛夏最高可达 35°C。</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1.25rem;justify-content:flex-end;">
+        <button type="button" class="btn" id="brochure-print-btn" data-i18n="modals.brochurePrint">打印三折页</button>
+        <button type="button" class="btn btn-seal" id="modal-export-btn" data-i18n="info.brochureExportBtn">导出集章行记</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="mobile-menu-modal" class="drawer" closedby="any" aria-labelledby="mobile-menu-title">
+    <div class="dialog-head">
+      <h1 id="mobile-menu-title" data-i18n="nav.mobileTitle">海境导览目录</h1>
+      <form method="dialog"><button type="submit" class="dialog-close" aria-label="关闭导航菜单">×</button></form>
+    </div>
+    <div class="dialog-body">
+      <ul class="mobile-nav-list">
+        <li><a href="#overview" data-mobile-nav="#overview" data-i18n="nav.mobileLinks.0">01 · 城志与发车时刻牌</a></li>
+        <li><a href="#districts" data-mobile-nav="#districts" data-i18n="nav.mobileLinks.1">02 · 紫色盆地集章导览图</a></li>
+        <li><a href="#routes" data-mobile-nav="#routes" data-i18n="nav.mobileLinks.2">03 · 48 小时漫游手账</a></li>
+        <li><a href="#culture" data-mobile-nav="#culture" data-i18n="nav.mobileLinks.3">04 · 四季与湖神庙抽签</a></li>
+        <li><a href="#info" data-mobile-nav="#info" data-i18n="nav.mobileLinks.4">05 · 行前录与三折页</a></li>
+      </ul>
+      <p style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);margin:0 0 0.6rem;">LANGUAGE / 四语切换</p>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.45rem;margin-bottom:1.15rem;">
+        <button type="button" class="btn lang-mobile-btn" data-lang="zh" style="padding:0.42rem;">中文 ZH</button>
+        <button type="button" class="btn lang-mobile-btn" data-lang="en" style="padding:0.42rem;">English EN</button>
+        <button type="button" class="btn lang-mobile-btn" data-lang="am" style="padding:0.42rem;">阿米诺斯语 AM</button>
+        <button type="button" class="btn lang-mobile-btn" data-lang="sl" style="padding:0.42rem;">撒罗耶语 SL</button>
+      </div>
+      <p style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);margin:0 0 0.6rem;">ATMOSPHERE / 氛围</p>
+      <div style="display:flex;gap:0.5rem;margin-bottom:1.2rem;">
+        <button type="button" class="btn atm-mobile-btn" data-atm="day" style="flex:1;padding:0.45rem;">DAY</button>
+        <button type="button" class="btn atm-mobile-btn" data-atm="dusk" style="flex:1;padding:0.45rem;">DUSK</button>
+        <button type="button" class="btn atm-mobile-btn" data-atm="night" style="flex:1;padding:0.45rem;">NIGHT</button>
+      </div>
+      <button type="button" class="btn btn-seal" id="mobile-replay-btn" style="width:100%;" data-i18n="nav.mobileReplay">重播开屏视差幕布</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast-msg" id="toast-msg"></div>
+  </div>
+
+  <!-- 动效库（GSAP + ScrollTrigger + Lenis） -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <!-- 海境市四语字典与拆分后的应用模块（支持直接双击 file:// 打开，无需构建） -->
+  <script src="assets/i18n/translations.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/features.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

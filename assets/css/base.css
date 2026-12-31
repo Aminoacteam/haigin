@@ -1,0 +1,611 @@
+/* ======================================================================
+   本地手写 / 钢笔 / 签名体 @font-face（assets/fonts/）
+   ====================================================================== */
+@font-face {
+  font-family: "Haigim-CranePen";
+  src: url("../fonts/I.鋼筆鶴體.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haigim-Zhushi";
+  src: url("../fonts/杨任东竹石体-Regular.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haigim-Xingkai";
+  src: url("../fonts/王漢宗鋼筆行楷繁.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haigim-NoteScript";
+  src: url("../fonts/Note-Script-Regular/Note-Script-Regular/Note-Script-Regular-2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haigim-NoteScript";
+  src: url("../fonts/Note-Script-SemiBold/Note-Script-SemiBold/Note-Script-SemiBold-2.ttf") format("truetype");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haigim-Marker";
+  src: url("../fonts/Aidian-SignatureTi-Marker-pen-Medium/Aidian-SignatureTi-Marker-pen-Medium/Aidian-SignatureTi-Marker-pen-Medium-2.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Haigim-Postcard";
+  src: url("../fonts/BirthdayCard/BirthdayCard/BirthdayCard-2.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ======================================================================
+   HAIMGIM (海境市) · 手作观光志视觉系统
+   色系：dorokyo.info 深翠墨绿 × 白泥清岚 × 朱砂印泥
+   形态：建筑级锐利裁切、铁道车票打孔、纸张噪点纹理、零“AI 圆角药丸”
+   ====================================================================== */
+:root {
+  color-scheme: light;
+  --font-display: "Haigim-CranePen", "Haigim-Zhushi", "STSong", Georgia, serif;
+  --font-serif: "Haigim-Zhushi", "Haigim-CranePen", "Kaiti SC", Georgia, serif;
+  --font-sans: "Haigim-Zhushi", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-brush: "Haigim-Xingkai", "Haigim-Zhushi", "Kaiti SC", cursive;
+  --font-script: "Haigim-NoteScript", "Haigim-Postcard", Georgia, cursive;
+  --font-marker: "Haigim-Marker", "Haigim-NoteScript", cursive;
+  --font-postcard: "Haigim-Postcard", "Haigim-NoteScript", cursive;
+
+  /* 默认：昼 · 瀞岚清翠（明亮通透的浅岚青玉 × 深松墨绿 × 朱砂印） */
+  --bg: #E3EAE5;
+  --bg-elev: #D7E1DB;
+  --surface: #F0F4F0;
+  --ink: #162824;
+  --ink-muted: #425953;
+  --accent: #1B645B;
+  --accent-ink: #F4F6F2;
+  --accent-warm: #9B672E;
+  --seal: #B93F30;
+  --seal-ink: #FAF6EE;
+  --border: rgba(22, 40, 36, 0.16);
+  --border-strong: rgba(22, 40, 36, 0.34);
+
+  /* 暖白宣纸对比章（用于 48h 漫游手账） */
+  --mineral-bg: #F3F1EA;
+  --mineral-surface: #FAF9F4;
+  --mineral-ink: #192622;
+  --mineral-muted: #4D5E59;
+  --mineral-border: rgba(25, 38, 34, 0.16);
+  --mineral-accent: #185B54;
+
+  --mist-color: rgba(242, 246, 242, 0.42);
+  --curtain-1: #1C312D;
+  --curtain-2: #3A544E;
+  --curtain-3: #8BA39B;
+
+  --ok-ink: #72DFC9;
+  --warn-ink: #F2C97D;
+  --info-ink: #DEC2DB;
+
+  --pad: clamp(1.25rem, 3.4vw, 3.4rem);
+  --nav-h: 74px;
+  --container-max: 1320px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root[data-atmosphere="dusk"] {
+  color-scheme: dark;
+  --bg: #322836;
+  --bg-elev: #3C3141;
+  --surface: #45394B;
+  --ink: #F7F1E9;
+  --ink-muted: #D2C4CE;
+  --accent: #E8AD66;
+  --accent-ink: #241C28;
+  --accent-warm: #E28775;
+  --seal: #DD5B48;
+  --border: rgba(247, 241, 233, 0.18);
+  --border-strong: rgba(247, 241, 233, 0.38);
+  --mineral-bg: #EFE9E1;
+  --mineral-surface: #F9F5EF;
+  --mineral-ink: #231B26;
+  --mineral-muted: #5C4F59;
+  --mineral-border: rgba(35, 27, 38, 0.18);
+  --mineral-accent: #8C4730;
+  --mist-color: rgba(232, 152, 118, 0.24);
+  --curtain-1: #231B27;
+  --curtain-2: #523348;
+  --curtain-3: #965D42;
+}
+
+:root[data-atmosphere="night"] {
+  color-scheme: dark;
+  --bg: #16242E;
+  --bg-elev: #1D2E3A;
+  --surface: #243846;
+  --ink: #EFF4F6;
+  --ink-muted: #AFC3CE;
+  --accent: #E4B770;
+  --accent-ink: #132028;
+  --accent-warm: #72C8C0;
+  --seal: #D95747;
+  --border: rgba(239, 244, 246, 0.18);
+  --border-strong: rgba(239, 244, 246, 0.36);
+  --mineral-bg: #1C2D38;
+  --mineral-surface: #243845;
+  --mineral-ink: #EFF4F6;
+  --mineral-muted: #AFC3CE;
+  --mineral-border: rgba(239, 244, 246, 0.18);
+  --mineral-accent: #E4B770;
+  --mist-color: rgba(120, 180, 196, 0.15);
+  --curtain-1: #101B22;
+  --curtain-2: #1D3445;
+  --curtain-3: #36344D;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 18px);
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.92;
+  letter-spacing: 0.03em;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.6s ease, color 0.45s ease;
+}
+
+/* 细腻纸张/胶片颗粒肌理（不阻挡交互） */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 840;
+  pointer-events: none;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.25em;
+}
+
+:where(a:any-link, button, summary, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2000;
+  padding: 8px 16px;
+  background: var(--seal);
+  color: var(--seal-ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+/* 桌面端罗盘指针准星（零延迟贴合真实光标，启用时隐藏系统指针；打开原生 dialog 时自动交还系统指针） */
+html.has-custom-cursor:not(:has(dialog[open])),
+html.has-custom-cursor:not(:has(dialog[open])) * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor:has(dialog[open]) .compass-cursor {
+  opacity: 0 !important;
+}
+
+.compass-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 1600;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  display: none;
+  transition: opacity 0.16s ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .compass-cursor {
+    display: block;
+  }
+}
+
+.compass-ring {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(213, 175, 114, 0.9);
+  background: rgba(11, 20, 18, 0.28);
+  box-shadow: 0 0 0 1px rgba(11, 20, 18, 0.28);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%) scale(0.86);
+  transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.compass-ring::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #FAF6EE;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.16s ease;
+}
+
+.compass-cursor.is-pointer .compass-ring {
+  transform: translate(-50%, -50%) scale(1.06);
+  border-color: #FAF6EE;
+  background: rgba(11, 20, 18, 0.48);
+}
+
+.compass-cursor.is-hot .compass-ring {
+  transform: translate(-50%, -50%) scale(1.18);
+  background: rgba(185, 63, 48, 0.92);
+  border-color: #FAF6EE;
+}
+
+.compass-cursor.is-hot .compass-ring::after {
+  opacity: 0;
+}
+
+.compass-needle {
+  width: 14px;
+  height: 14px;
+  color: #E4BD78;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  transition: transform 0.16s var(--ease-out), opacity 0.16s ease;
+}
+
+.compass-cursor.is-hot .compass-needle {
+  opacity: 0;
+}
+
+.compass-word {
+  position: absolute;
+  font-family: var(--font-brush);
+  font-size: 0.92rem;
+  color: #FAF6EE;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.compass-cursor.is-hot .compass-word {
+  opacity: 1;
+}
+
+/* 顶部极细阅读进度线 */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 950;
+  background: linear-gradient(90deg, var(--seal), var(--accent-warm), var(--accent));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  pointer-events: none;
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: entry)) {
+  @keyframes grow-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: grow-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+.container {
+  width: min(100% - 2.6rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(4.8rem, 8.5vw, 8rem);
+  position: relative;
+}
+
+.section-elev {
+  background-color: var(--bg-elev);
+  transition: background-color 0.6s ease;
+}
+
+.section-mineral {
+  --bg: var(--mineral-bg);
+  --bg-elev: var(--mineral-bg);
+  --surface: var(--mineral-surface);
+  --ink: var(--mineral-ink);
+  --ink-muted: var(--mineral-muted);
+  --border: var(--mineral-border);
+  --border-strong: rgba(20, 33, 30, 0.38);
+  --accent: var(--mineral-accent);
+  --accent-ink: #F3F4EE;
+  background-color: var(--mineral-bg);
+  color: var(--mineral-ink);
+  transition: background-color 0.6s ease, color 0.45s ease;
+}
+
+/* 杂志索引眉题 + 锐利字体排版（放大字号适配竹石体视觉比例） */
+.mono-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin: 0 0 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.mono-kicker::after {
+  content: "";
+  flex: 0 1 64px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.45rem, 4.8vw, 4.1rem);
+  line-height: 1.18;
+  letter-spacing: 0.04em;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+
+html:is([lang="en"], [lang="x-aminoac"], [lang="x-saloye"]) .section-title {
+  font-size: clamp(2rem, 1.1rem + 2.5vw, 3.25rem);
+  line-height: 1.16;
+  letter-spacing: 0.015em;
+}
+
+.section-title em {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.08em;
+  color: var(--accent);
+  padding-right: 0.14em;
+}
+
+.section-lead {
+  max-width: 58ch;
+  color: var(--ink-muted);
+  font-size: clamp(1.12rem, 1.35vw, 1.28rem);
+  line-height: 1.88;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.section-head-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 2rem;
+  margin-bottom: clamp(2.4rem, 4.5vw, 3.6rem);
+  border-bottom: 1px solid var(--border);
+}
+
+/* 实体朱砂篆印 */
+.hanko-seal {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 2px solid var(--seal);
+  color: var(--seal);
+  font-family: var(--font-brush);
+  font-size: 1.02rem;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  padding: 4px;
+  text-align: center;
+  transform: rotate(-4deg);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+html:is([lang="en"], [lang="x-aminoac"], [lang="x-saloye"]) .hero-side-poetry .hanko-seal {
+  min-inline-size: 62px;
+  min-block-size: 44px;
+  padding: 0.32rem 0.52rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hanko-seal--solid {
+  background: var(--seal);
+  color: var(--seal-ink);
+  border-color: var(--seal);
+}
+
+/* 建筑裁切风按钮（非圆角药丸，带墨色扫过交互） */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-block-size: 44px;
+  padding: 0.65rem 1.45rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.35s var(--ease-out), border-color 0.35s ease;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(102%);
+  transition: transform 0.42s var(--ease-out);
+  z-index: -1;
+}
+
+.btn:hover {
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn:hover::before {
+  transform: translateY(0);
+}
+
+.btn-seal {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: var(--seal-ink);
+}
+
+.btn-seal::before {
+  background: #9E3023;
+}
+
+.btn-seal:hover {
+  color: #FFFFFF;
+  border-color: #9E3023;
+}
+
+.btn-hero {
+  border-color: rgba(250, 248, 242, 0.52);
+  color: #FAF8F2;
+  background: rgba(17, 29, 27, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.btn-hero::before {
+  background: #FAF8F2;
+}
+
+.btn-hero:hover {
+  color: #111D1B;
+  border-color: #FAF8F2;
+}
+
+/* Travel Transylvania 动效基础类 */
+.split-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-line {
+  display: block;
+  will-change: transform;
+}
+
+.scrub-unit {
+  display: inline;
+  will-change: opacity;
+}
+
+[data-reveal-img] {
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path;
+}
+
+.ip-box {
+  overflow: hidden;
+}
+
+.ip-box > img {
+  height: 114%;
+  margin-top: -7%;
+}
+
+.photo-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+  transform-origin: var(--origin, 50% 50%);
+  transform: scale(var(--scale, 1));
+  transition: transform 0.75s var(--ease-out);
+}

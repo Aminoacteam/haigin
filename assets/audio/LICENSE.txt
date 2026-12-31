@@ -1,0 +1,9 @@
+Track: haimgim-bgm.mp3
+Original Title: Mystical Enigmatic Background Music (CleytonRX)
+Source: https://opengameart.org/content/mystical-enigmatic-background-music
+License: CC0 1.0 Universal (Public Domain Dedication)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+
+Notes:
+- Pure instrumental Silk Road / Central Asian atmospheric BGM (hand percussion, plucked strings, ambient reed & strings).
+- Loudness-normalized (-16 LUFS) and trimmed with subtle fade-in/fade-out for smooth looping in web playback.

@@ -1,0 +1,418 @@
+/* ======================================================================
+   9. 原生 <dialog>（锐利印刷抽屉 + 集章护照页 + 打孔车票）
+   ====================================================================== */
+dialog {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0;
+  border-radius: 0;
+  box-shadow: 0 36px 96px -20px rgba(0, 0, 0, 0.68);
+  max-width: min(94vw, 740px);
+  width: 100%;
+  max-height: 88svh;
+  overflow: auto;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.25s ease, transform 0.34s var(--ease-out), display 0.25s, overlay 0.25s;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open] { opacity: 1; transform: translateY(0); }
+@starting-style { dialog[open] { opacity: 0; transform: translateY(18px); } }
+
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(6, 12, 11, 0.7);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity 0.25s ease, display 0.25s, overlay 0.25s;
+  transition-behavior: allow-discrete;
+}
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
+
+dialog.drawer {
+  margin: 0 0 0 auto;
+  height: 100svh;
+  max-height: 100svh;
+  max-width: min(94vw, 500px);
+  transform: translateX(100%);
+}
+dialog.drawer[open] { transform: translateX(0); }
+@starting-style { dialog.drawer[open] { transform: translateX(100%); } }
+
+.dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  padding: 1.2rem 1.45rem;
+  border-bottom: 1px solid var(--border-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dialog-head h1 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.dialog-body { padding: 1.45rem; }
+
+.dialog-close {
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+}
+
+.dialog-close:hover {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #FFFFFF;
+}
+
+/* 集章护照 3×3 印章页 */
+.passport-book {
+  background: #F2EDE1;
+  color: #1A2420;
+  padding: 1.25rem;
+  border: 1px solid rgba(26, 36, 32, 0.25);
+  margin-bottom: 1.2rem;
+}
+
+.passport-book-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px double rgba(26, 36, 32, 0.35);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-postcard);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.passport-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.stamp-slot {
+  aspect-ratio: 1;
+  border: 1px dashed rgba(26, 36, 32, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  text-align: center;
+  position: relative;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.stamp-slot.is-filled {
+  border-style: solid;
+  border-color: rgba(196, 69, 54, 0.35);
+}
+
+.stamp-seal-svg {
+  width: 68px;
+  height: 68px;
+  color: var(--seal);
+  transform: rotate(var(--rot, -6deg));
+}
+
+.stamp-slot-name {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  margin-top: 0.25rem;
+  color: #2C3A35;
+}
+
+.stamp-slot-empty {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(26, 36, 32, 0.42);
+}
+
+.honor-banner {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border: 2px double var(--seal);
+  background: rgba(196, 69, 54, 0.08);
+  color: #7C2217;
+  font-size: 0.82rem;
+}
+
+/* 搜索、通票、折页弹窗内组件 */
+.search-input {
+  width: 100%;
+  min-block-size: 46px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-size: 0.98rem;
+  margin-bottom: 0.9rem;
+}
+
+.search-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.hint-chip {
+  padding: 0.24rem 0.65rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.hint-chip:hover {
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+}
+
+.lore-easter-box {
+  padding: 1.15rem 1.25rem;
+  background: #142220;
+  border-left: 3px solid var(--seal);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: #EFF0E8;
+  margin-bottom: 1.15rem;
+}
+
+.lore-easter-box small {
+  font-family: var(--font-mono);
+  color: #D5AF72;
+  font-size: 0.7rem;
+}
+
+.lore-easter-box h2 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 400;
+  margin: 0.3rem 0 0.45rem;
+}
+
+.lore-easter-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #C2D0CA;
+}
+
+.search-result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.search-result-item {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.search-result-item small {
+  display: block;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.pass-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.2rem;
+}
+
+.pass-tier-btn {
+  padding: 0.85rem 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  text-align: center;
+}
+
+.pass-tier-btn[aria-pressed="true"] {
+  border-color: var(--seal);
+  background: rgba(196, 69, 54, 0.14);
+}
+
+.pass-tier-btn strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.pass-tier-btn span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.ticket-preview {
+  position: relative;
+  background: #F3EEE2;
+  color: #1A2420;
+  padding: 1.35rem;
+  border: 1px solid rgba(26, 36, 32, 0.28);
+}
+
+.ticket-punched-mark {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: 2px solid var(--seal);
+  color: var(--seal);
+  padding: 0.22rem 0.55rem;
+  font-family: var(--font-brush);
+  font-size: 1.15rem;
+  transform: rotate(-10deg);
+}
+
+.brochure-spread {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.brochure-panel {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.83rem;
+}
+
+.brochure-panel h2 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+  color: var(--accent-warm);
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.mobile-nav-list a {
+  display: block;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.toast-region {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1600;
+  pointer-events: none;
+}
+
+.toast-msg {
+  padding: 0.62rem 1.2rem;
+  background: #0B1412;
+  color: #EFF0E8;
+  border: 1px solid var(--accent-warm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.toast-msg.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 响应式断点 */
+@media (max-width: 1080px) {
+  .primary-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .editorial-copy-cols,
+  .gazette-grid,
+  .boarding-pass,
+  .field-dossier,
+  .route-split,
+  .culture-top-grid,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .fact-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact-cell:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fact-cell { border-bottom: 1px solid var(--border); }
+  .boarding-pass::before,
+  .boarding-pass::after { display: none; }
+  .pass-main { border-right: 0; border-bottom: 1px dashed var(--border-strong); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-item:nth-child(even) { margin-top: 0; }
+  .route-sticky { position: static; }
+  .route-stage-frame { aspect-ratio: 16 / 10; max-height: 420px; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .hero-layout,
+  .section-head-rule,
+  .contact-grid,
+  .fact-ledger,
+  .brochure-spread,
+  .pass-tiers,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .fact-cell:nth-child(even) { padding-left: 0; border-left: 0; }
+  .hero-side-poetry,
+  .atm-dropdown:not(.lang-dropdown),
+  .brand-latin { display: none; }
+  .live-ticker-area {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid rgba(250, 248, 242, 0.16);
+    padding-top: 0.55rem;
+  }
+  .passport-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (pointer: coarse) {
+  .btn, .hdr-tool, .filter-btn, .route-tab, .season-tab, .ticker-toggle {
+    min-block-size: 44px;
+  }
+}
+
+@media print {
+  .site-header, .preloader, .scroll-progress, .paper-grain, .compass-cursor, .live-strip, .site-footer {
+    display: none !important;
+  }
+}

@@ -1,0 +1,12 @@
+# Archived font zip backups (already extracted)
+assets/fonts/archived/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
